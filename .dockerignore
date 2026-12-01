@@ -1,0 +1,10 @@
+.idea/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+.env
+.git/
+.pytest_cache/
+.ruff_cache/

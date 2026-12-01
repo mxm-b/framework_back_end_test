@@ -10,6 +10,7 @@ class SubjectEnum(StrEnum):
     BIOLOGY = "Biology"
     GEOGRAPHY = "Geography"
 
+
 class BaseTeacher(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

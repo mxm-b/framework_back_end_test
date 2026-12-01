@@ -42,9 +42,17 @@ class UniversityService(BaseService):
         response = self.grade_helper.post_grade(json=grade_request.model_dump())
         return GradeResponse(**response.json())
 
-    def get_stats(self, student_id: int, teacher_id: int, group_id: int) -> StatsResponse:
-        params = {"student_id": student_id,
-                  "teacher_id": teacher_id,
-                  "group_id": group_id}
+    def get_stats(
+        self,
+        student_id: int | None = None,
+        teacher_id: int | None = None,
+        group_id: int | None = None,
+    ) -> StatsResponse:
+        params = {
+            "student_id": student_id,
+            "teacher_id": teacher_id,
+            "group_id": group_id,
+        }
+        params = {key: value for key, value in params.items() if value is not None}
         response = self.grade_helper.get_grade_stats(params=params)
         return StatsResponse(**response.json())

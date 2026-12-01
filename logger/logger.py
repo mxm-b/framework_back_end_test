@@ -2,7 +2,6 @@ import logging
 import os
 import sys
 from logging.handlers import RotatingFileHandler
-from typing import Union
 
 from logger.logger_config import LoggerConfig
 
@@ -12,9 +11,11 @@ class Logger:
         os.makedirs(LoggerConfig.LOGS_DIR_NAME)
     __logger = logging.getLogger(LoggerConfig.LOGGER_NAME)
     __logger.setLevel(LoggerConfig.LOGS_LEVEL)
-    __handler1 = RotatingFileHandler(LoggerConfig.LOGS_FILE_NAME,
-                                     maxBytes=LoggerConfig.MAX_BYTES,
-                                     backupCount=LoggerConfig.BACKUP_COUNT)
+    __handler1 = RotatingFileHandler(
+        LoggerConfig.LOGS_FILE_NAME,
+        maxBytes=LoggerConfig.MAX_BYTES,
+        backupCount=LoggerConfig.BACKUP_COUNT,
+    )
     __handler2 = logging.StreamHandler(sys.stdout)
     __formatter = logging.Formatter(LoggerConfig.FORMAT)
     __handler1.setFormatter(__formatter)
@@ -23,7 +24,7 @@ class Logger:
     __logger.addHandler(__handler2)
 
     @staticmethod
-    def set_level(level: Union[int, str]) -> None:
+    def set_level(level: int | str) -> None:
         Logger.__logger.setLevel(level)
 
     @staticmethod

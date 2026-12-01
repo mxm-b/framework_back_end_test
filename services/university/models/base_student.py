@@ -9,6 +9,7 @@ class DegreeEnum(StrEnum):
     MASTER = "Master"
     DOCTORATE = "Doctorate"
 
+
 class BaseStudent(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

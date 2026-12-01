@@ -1,21 +1,29 @@
+import json
+
+import curlify
 import requests
 from requests import Session
+
 from logger.logger import Logger
-import curlify
 from utils.json_utils import JsonUtils
-import json
 
 
 def log_response(func):
     def _log_response(*args, **kwargs) -> requests.Response:
         response = func(*args, **kwargs)
         Logger.info(f"Request: {curlify.to_curl(response.request)}")
-        body = json.dumps(response.json(), indent=2) if JsonUtils.is_json(response.text) \
+        body = (
+            json.dumps(response.json(), indent=2)
+            if JsonUtils.is_json(response.text)
             else response.text
-        Logger.info(f"Response status code='{response.status_code}'\n"
-                    f"elapsed_time='{response.elapsed}'\n"
-                    f"{body}")
+        )
+        Logger.info(
+            f"Response status code='{response.status_code}'\n"
+            f"elapsed_time='{response.elapsed}'\n"
+            f"{body}"
+        )
         return response
+
     return _log_response
 
 
@@ -35,7 +43,9 @@ class ApiUtils:
 
     @log_response
     def post(self, endpoint_url, data=None, json=None, **kwargs):
-        response = self.session.post(self.url + endpoint_url, data=data, json=json, **kwargs)
+        response = self.session.post(
+            self.url + endpoint_url, data=data, json=json, **kwargs
+        )
         return response
 
     @log_response
@@ -45,5 +55,7 @@ class ApiUtils:
 
     @log_response
     def put(self, endpoint_url, data=None, json=None, **kwargs):
-        response = self.session.put(self.url + endpoint_url, data=data, json=json, **kwargs)
+        response = self.session.put(
+            self.url + endpoint_url, data=data, json=json, **kwargs
+        )
         return response

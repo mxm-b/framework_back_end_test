@@ -1,6 +1,8 @@
-from pydantic import BaseModel, ConfigDict, model_validator, Field
 from typing import Self
-from .base_grade import MIN_GRADE, MAX_GRADE
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from .base_grade import MAX_GRADE, MIN_GRADE
 
 
 class StatsResponse(BaseModel):

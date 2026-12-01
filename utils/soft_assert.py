@@ -17,4 +17,3 @@ class SoftAssert:
     def check(self, condition, message):
         if not condition:
             self.errors_list.append(message)
-

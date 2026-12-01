@@ -1,8 +1,7 @@
 .idea/
 venv/
-__pychache__/
+__pycache__/
 *.pyc
 .DS_Store
 logs/
 .env
-docker-compose.yml
