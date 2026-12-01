@@ -30,8 +30,16 @@ jobs:
       run: |
         ruff check .
     - name: Start API system
-      run: |
-        docker compose up -d --build
+      run: docker compose up -d --build
+      env:
+        POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+        POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        POSTGRES_DB_AUTH: ${{ vars.POSTGRES_DB_AUTH }}
+        POSTGRES_DB_UNIVERSITY: ${{ vars.POSTGRES_DB_UNIVERSITY }}
+        AUTH_SERVICE_INTERNAL_URL: ${{ vars.AUTH_SERVICE_INTERNAL_URL }}
+        AUTH_SERVICE_API_URL: ${{ vars.AUTH_SERVICE_API_URL }}
+        UNIVERSITY_SERVICE_INTERNAL_URL: ${{ vars.UNIVERSITY_SERVICE_INTERNAL_URL }}
+        UNIVERSITY_SERVICE_API_URL: ${{ vars.UNIVERSITY_SERVICE_API_URL }}
     - name: Build test image
       run: |
         docker build -t api-tests .
