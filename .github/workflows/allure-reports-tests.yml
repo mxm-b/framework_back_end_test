@@ -1,0 +1,71 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+
+name: Python application
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install ruff
+    - name: Lint with Ruff
+      run: |
+        ruff check .
+    - name: Start API system
+      run: |
+        docker compose up -d --build
+    - name: Build test image
+      run: |
+        docker build -t api-tests .
+    - name: Install Allure
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: |
+        npm install -g allure
+    - name: Run tests in Docker with Allure-Results
+      run: |
+        mkdir -p allure-results
+        docker run --rm --network host \
+        -v "$GITHUB_WORKSPACE/allure-results:/app/allure-results" \
+        api-tests \
+        python -m pytest --alluredir=/app/allure-results
+    - name: Generate Allure report
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('allure-results/**') != ''
+      run: allure generate allure-results
+    - name: Configure GitHub Pages
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('allure-results/**') != ''
+      uses: actions/configure-pages@v5
+    - name: Upload Pages artifact
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('allure-report/**') != ''
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: allure-report
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
