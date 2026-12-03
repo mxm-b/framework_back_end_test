@@ -55,8 +55,6 @@ class UniversityService(BaseService):
         }
         params = {key: value for key, value in params.items() if value is not None}
         response = self.grade_helper.get_grade_stats(
-            student_id=student_id,
-            teacher_id=teacher_id,
-            group_id=group_id
+            student_id=student_id, teacher_id=teacher_id, group_id=group_id
         )
         return StatsResponse(**response.json())
