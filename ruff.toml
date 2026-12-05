@@ -1,0 +1,35 @@
+target-version = "py314"
+
+fix = false
+
+line-length = 88
+indent-width = 4
+
+exclude = [
+    ".gitignore",
+    "logs",
+    "requirements.txt",
+    ".env",
+    ".venv",
+    "__pycache__"
+]
+
+[lint]
+select = [
+    "UP", # подсказки под современные версии Python
+    "I", # сортировка импортов
+    "F", # логические ошибки
+    "E", # форматирование по PEP 8
+    "B", # баги и сомнительные конструкции
+    "S", # проверки безопасности
+    "SIM" # упрощение громоздких условий / выражений
+]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S311"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+
+
